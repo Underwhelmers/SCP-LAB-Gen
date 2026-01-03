@@ -1,0 +1,70 @@
+[gd_scene load_steps=13 format=3 uid="uid://b3ijorgic7xj"]
+
+[ext_resource type="Texture2D" uid="uid://dgv2s4e40g4hb" path="res://world/textures/floor_tiles_1.png" id="1_nmab5"]
+[ext_resource type="Texture2D" uid="uid://djm8e4pamix5y" path="res://world/textures/wall_tiles_1.png" id="2_1aygd"]
+[ext_resource type="Texture2D" uid="uid://b20t2eogkv10p" path="res://world/textures/ceiling_tiles_1.png" id="3_1kybr"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1aygd"]
+albedo_texture = ExtResource("1_nmab5")
+albedo_texture_force_srgb = true
+uv1_scale = Vector3(2, 2, 2)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_1kybr"]
+size = Vector2(10, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nmab5"]
+size = Vector3(10, 0.2, 10)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1kybr"]
+albedo_texture = ExtResource("2_1aygd")
+uv1_scale = Vector3(10, 3.5, 0.125)
+uv1_offset = Vector3(0, 0.4, 0)
+
+[sub_resource type="BoxMesh" id="BoxMesh_rrsd8"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1aygd"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1kybr"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rrsd8"]
+albedo_texture = ExtResource("3_1kybr")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_2rkib"]
+size = Vector2(10, 10)
+
+[node name="TileHall1" type="Node3D"]
+
+[node name="Floor" type="MeshInstance3D" parent="."]
+material_override = SubResource("StandardMaterial3D_1aygd")
+mesh = SubResource("PlaneMesh_1kybr")
+
+[node name="Body" type="StaticBody3D" parent="Floor"]
+
+[node name="Shape" type="CollisionShape3D" parent="Floor/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+shape = SubResource("BoxShape3D_nmab5")
+
+[node name="WallLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.2, 0, 0, 0, 6, 0, 0, 0, 10, -5, 3, 0)
+material_override = SubResource("StandardMaterial3D_1kybr")
+mesh = SubResource("BoxMesh_rrsd8")
+
+[node name="Body" type="StaticBody3D" parent="WallLeft"]
+
+[node name="Shape" type="CollisionShape3D" parent="WallLeft/Body"]
+shape = SubResource("BoxShape3D_1aygd")
+
+[node name="WallRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.2, 0, -8.742278e-07, 0, 6, 0, 1.7484556e-08, 0, -10, 5, 3, 0)
+material_override = SubResource("StandardMaterial3D_1kybr")
+mesh = SubResource("BoxMesh_rrsd8")
+
+[node name="Body" type="StaticBody3D" parent="WallRight"]
+
+[node name="Shape" type="CollisionShape3D" parent="WallRight/Body"]
+shape = SubResource("BoxShape3D_1kybr")
+
+[node name="Ceiling" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 6, 0)
+material_override = SubResource("StandardMaterial3D_rrsd8")
+mesh = SubResource("PlaneMesh_2rkib")

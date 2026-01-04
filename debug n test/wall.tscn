@@ -1,0 +1,32 @@
+[gd_scene load_steps=6 format=3 uid="uid://regicl4d0id7"]
+
+[ext_resource type="Texture2D" uid="uid://djm8e4pamix5y" path="res://world/textures/wall_tiles_1.png" id="1_sxgyi"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e02ia"]
+albedo_texture = ExtResource("1_sxgyi")
+uv1_scale = Vector3(10, 3.5, 0.125)
+uv1_offset = Vector3(0, 0.4, 0)
+
+[sub_resource type="BoxMesh" id="BoxMesh_nxrl3"]
+size = Vector3(10, 12, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_an3wk"]
+size = Vector3(10, 10, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_q7mty"]
+size = Vector3(1, 0.2, 1)
+
+[node name="WallLeft" type="MeshInstance3D"]
+material_override = SubResource("StandardMaterial3D_e02ia")
+mesh = SubResource("BoxMesh_nxrl3")
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+shape = SubResource("BoxShape3D_an3wk")
+
+[node name="Body2" type="StaticBody3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="Body2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+shape = SubResource("BoxShape3D_q7mty")

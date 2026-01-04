@@ -1,0 +1,55 @@
+[gd_scene load_steps=8 format=3 uid="uid://5exd0jk8txwv"]
+
+[ext_resource type="PackedScene" uid="uid://b3hjlkmimk83y" path="res://modules/player/player.tscn" id="1_nnsk1"]
+[ext_resource type="Script" uid="uid://cms0kxa28q1uf" path="res://world/main/cross.gd" id="2_rwgxs"]
+[ext_resource type="Environment" uid="uid://d3hp6rb585h8a" path="res://world/main/default_environment.tres" id="3_4wyf3"]
+[ext_resource type="PackedScene" uid="uid://btbjeuq340shl" path="res://debug n test/floor.tscn" id="4_6ldr2"]
+[ext_resource type="PackedScene" uid="uid://regicl4d0id7" path="res://debug n test/wall.tscn" id="5_5n1ta"]
+[ext_resource type="Script" uid="uid://b01eflahrs5fi" path="res://world/procedural/world_generation_v01.gd" id="5_lo4in"]
+[ext_resource type="Script" uid="uid://bnmhnf6csrly3" path="res://world/procedural/minimap.gd" id="7_5n1ta"]
+
+[node name="World" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("3_4wyf3")
+
+[node name="Player" parent="." instance=ExtResource("1_nnsk1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.28402483, 0)
+
+[node name="LabSpawner" type="Node3D" parent="Player"]
+
+[node name="LAB" type="Node" parent="." node_paths=PackedStringArray("player")]
+script = ExtResource("5_lo4in")
+floor_scene = ExtResource("4_6ldr2")
+wall_scene = ExtResource("5_5n1ta")
+player = NodePath("../Player")
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="Crosshair" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Cross" type="Control" parent="UI/Crosshair"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_rwgxs")
+
+[node name="Minimap" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("7_5n1ta")
